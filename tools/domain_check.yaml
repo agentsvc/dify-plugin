@@ -1,0 +1,22 @@
+identity:
+  name: domain_check
+  author: agentsvc
+  label:
+    en_US: Domain check
+description:
+  human:
+    en_US: 'Check a domain: registration (RDAP), DNS records and email security (SPF, DMARC, DKIM) with a score and findings. Price: $0.009 per call.'
+  llm: Checks one domain name. Returns registration data (registered or likely available, registrar, created and expiry dates, nameservers), DNS records (A, NS, MX, CAA, DNSSEC) and email security (SPF, DMARC policy, DKIM on common selectors) with a 0 to 100 score, grade and findings.
+parameters:
+- name: domain
+  type: string
+  required: true
+  label:
+    en_US: Domain
+  human_description:
+    en_US: Domain name, e.g. example.com.
+  llm_description: Domain name, e.g. example.com.
+  form: llm
+extra:
+  python:
+    source: tools/domain_check.py

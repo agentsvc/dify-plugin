@@ -1,0 +1,35 @@
+identity:
+  name: web_search
+  author: agentsvc
+  label:
+    en_US: Web search
+description:
+  human:
+    en_US: 'Search the web and get up to 10 ranked results (title, URL, snippet) from an independent web index (Mojeek). Price: $0.0055 per call.'
+  llm: Searches the web and returns up to 10 ranked results with title, url and snippet from the Mojeek index, in any language. Returns links only, not page content. Use web_scrape to read a result. For recent news use news_search.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+  human_description:
+    en_US: Search query, at most 300 characters.
+  llm_description: Search query, at most 300 characters.
+  form: llm
+- name: count
+  type: number
+  required: false
+  label:
+    en_US: Result count
+  human_description:
+    en_US: Number of results, 1 to 10. Default 10.
+  llm_description: Number of results, 1 to 10. Default 10.
+  form: llm
+  min: 1
+  max: 10
+  precision: 0
+  default: 10
+extra:
+  python:
+    source: tools/web_search.py

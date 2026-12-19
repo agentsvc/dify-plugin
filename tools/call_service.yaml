@@ -1,0 +1,31 @@
+identity:
+  name: call_service
+  author: agentsvc
+  label:
+    en_US: Call any service
+description:
+  human:
+    en_US: Call any agentsvc.io service by its slug with a JSON input. Prices differ per service, from $0.0015 per call; see https://agentsvc.io/services.
+  llm: Calls any agentsvc.io service by slug, for services that have no dedicated tool (for example page-summarize, iban-validate, vat-validate, token-security). Pass the slug in service and the service parameters as a JSON object in input. Each call is charged at the service's price; check https://agentsvc.io/services for the slug, input fields and price before use.
+parameters:
+- name: service
+  type: string
+  required: true
+  label:
+    en_US: Service slug
+  human_description:
+    en_US: Slug of the service, e.g. iban-validate. The list is at https://agentsvc.io/api/v1/services.
+  llm_description: Slug of the service, e.g. iban-validate. The list is at https://agentsvc.io/api/v1/services.
+  form: llm
+- name: input
+  type: string
+  required: false
+  label:
+    en_US: Input (JSON)
+  human_description:
+    en_US: 'JSON object with the service''s input fields, e.g. {"iban": "DE89370400440532013000"}. Leave empty for services without required input.'
+  llm_description: 'JSON object with the service''s input fields, e.g. {"iban": "DE89370400440532013000"}. Leave empty for services without required input.'
+  form: llm
+extra:
+  python:
+    source: tools/call_service.py

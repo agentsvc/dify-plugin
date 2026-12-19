@@ -1,0 +1,66 @@
+identity:
+  name: crypto_news
+  author: agentsvc
+  label:
+    en_US: Crypto news
+description:
+  human:
+    en_US: 'Latest crypto news from CoinDesk, Cointelegraph, Decrypt, The Block and Bitcoin Magazine, merged and grouped by story. Price: $0.0025 per call.'
+  llm: Returns recent crypto news articles from CoinDesk, Cointelegraph, Decrypt, The Block and Bitcoin Magazine. Stories covered by several outlets are grouped. Each article has title, source, url, published time, a short summary and mentioned tickers. Filter by coin tickers or keywords.
+parameters:
+- name: coins
+  type: string
+  required: false
+  label:
+    en_US: Coins
+  human_description:
+    en_US: Optional. Comma separated tickers to filter by, e.g. BTC,ETH.
+  llm_description: Optional. Comma separated tickers to filter by, e.g. BTC,ETH.
+  form: llm
+- name: query
+  type: string
+  required: false
+  label:
+    en_US: Keywords
+  human_description:
+    en_US: Optional. Comma separated keywords to filter by, e.g. ETF,hack.
+  llm_description: Optional. Comma separated keywords to filter by, e.g. ETF,hack.
+  form: llm
+- name: hours
+  type: number
+  required: false
+  label:
+    en_US: Hours back
+  human_description:
+    en_US: Lookback window in hours, 1 to 168. Default 48.
+  llm_description: Lookback window in hours, 1 to 168. Default 48.
+  form: llm
+  min: 1
+  max: 168
+  precision: 0
+  default: 48
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Number of articles, 1 to 50. Default 20.
+  llm_description: Number of articles, 1 to 50. Default 20.
+  form: llm
+  min: 1
+  max: 50
+  precision: 0
+  default: 20
+- name: sources
+  type: string
+  required: false
+  label:
+    en_US: Sources
+  human_description:
+    en_US: 'Optional. Comma separated outlets: CoinDesk, Cointelegraph, Decrypt, The Block, Bitcoin Magazine. Default: all.'
+  llm_description: 'Optional. Comma separated outlets: CoinDesk, Cointelegraph, Decrypt, The Block, Bitcoin Magazine. Default: all.'
+  form: llm
+extra:
+  python:
+    source: tools/crypto_news.py

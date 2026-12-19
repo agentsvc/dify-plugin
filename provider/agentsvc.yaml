@@ -1,0 +1,35 @@
+identity:
+  author: agentsvc
+  name: agentsvc
+  label:
+    en_US: agentsvc.io
+  description:
+    en_US: Pay-per-call web, data and crypto services for AI agents from agentsvc.io, paid from a prepaid credit token. Tools for email verification, news search, web page to Markdown, web search, crypto news, domain checks, sanctions screening, and a generic call to any agentsvc.io service.
+  icon: icon.png
+  tags:
+  - search
+  - news
+  - business
+credentials_for_provider:
+  api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Credit token
+    placeholder:
+      en_US: asvc_cr_...
+    help:
+      en_US: Prepaid credit token from agentsvc.io. A person gets one with USD 0.10 start credit by email code at agentsvc.io/start, no wallet needed.
+    url: https://agentsvc.io/start
+tools:
+- tools/email_verify.yaml
+- tools/news_search.yaml
+- tools/web_scrape.yaml
+- tools/web_search.yaml
+- tools/crypto_news.yaml
+- tools/domain_check.yaml
+- tools/sanctions_screen.yaml
+- tools/call_service.yaml
+extra:
+  python:
+    source: provider/agentsvc.py

@@ -1,0 +1,144 @@
+identity:
+  name: news_search
+  author: agentsvc
+  label:
+    en_US: News search
+description:
+  human:
+    en_US: 'Search recent news articles by keyword (English web articles from the last 14 days plus Hacker News). Returns title, URL, source and publication time. Price: $0.005 per call.'
+  llm: Searches news articles by keyword in an index of English web articles from the last 14 days plus Hacker News. Returns title, url, source and published_at for each article, not the article text. Use web_scrape to read an article. For crypto topics use crypto_news.
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: Query
+  human_description:
+    en_US: Search query, e.g. 'artificial intelligence' or 'Apple earnings'.
+  llm_description: Search query, e.g. 'artificial intelligence' or 'Apple earnings'.
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Number of articles to return, 1 to 100. Default 10.
+  llm_description: Number of articles to return, 1 to 100. Default 10.
+  form: llm
+  min: 1
+  max: 100
+  precision: 0
+  default: 10
+- name: days
+  type: number
+  required: false
+  label:
+    en_US: Days back
+  human_description:
+    en_US: How many days back to search, 1 to 14. Default 7.
+  llm_description: How many days back to search, 1 to 14. Default 7.
+  form: llm
+  min: 1
+  max: 14
+  precision: 0
+  default: 7
+- name: sort
+  type: select
+  required: false
+  label:
+    en_US: Sort
+  human_description:
+    en_US: 'Sort order: relevance (default) or date (newest first).'
+  llm_description: 'Sort order: relevance (default) or date (newest first).'
+  form: llm
+  options:
+  - value: relevance
+    label:
+      en_US: relevance
+  - value: date
+    label:
+      en_US: date
+  default: relevance
+- name: category
+  type: select
+  required: false
+  label:
+    en_US: Category
+  human_description:
+    en_US: 'Topic filter: general (default), tech, business, science, health or politics.'
+  llm_description: 'Topic filter: general (default), tech, business, science, health or politics.'
+  form: llm
+  options:
+  - value: general
+    label:
+      en_US: general
+  - value: tech
+    label:
+      en_US: tech
+  - value: business
+    label:
+      en_US: business
+  - value: science
+    label:
+      en_US: science
+  - value: health
+    label:
+      en_US: health
+  - value: politics
+    label:
+      en_US: politics
+  default: general
+- name: tone
+  type: select
+  required: false
+  label:
+    en_US: Tone
+  human_description:
+    en_US: 'Filter by article tone: any (default), positive, negative or neutral.'
+  llm_description: 'Filter by article tone: any (default), positive, negative or neutral.'
+  form: llm
+  options:
+  - value: any
+    label:
+      en_US: any
+  - value: positive
+    label:
+      en_US: positive
+  - value: negative
+    label:
+      en_US: negative
+  - value: neutral
+    label:
+      en_US: neutral
+  default: any
+- name: domains
+  type: string
+  required: false
+  label:
+    en_US: Only these domains
+  human_description:
+    en_US: Optional. Comma separated publisher domains to include, e.g. thehindu.com,prnewswire.com. At most 20.
+  llm_description: Optional. Comma separated publisher domains to include, e.g. thehindu.com,prnewswire.com. At most 20.
+  form: llm
+- name: exclude_domains
+  type: string
+  required: false
+  label:
+    en_US: Exclude domains
+  human_description:
+    en_US: Optional. Comma separated publisher domains to leave out. At most 20.
+  llm_description: Optional. Comma separated publisher domains to leave out. At most 20.
+  form: llm
+- name: since
+  type: string
+  required: false
+  label:
+    en_US: Since
+  human_description:
+    en_US: Optional. Only articles published after this time (ISO 8601 or Unix seconds).
+  llm_description: Optional. Only articles published after this time (ISO 8601 or Unix seconds).
+  form: llm
+extra:
+  python:
+    source: tools/news_search.py

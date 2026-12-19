@@ -1,0 +1,55 @@
+identity:
+  name: web_scrape
+  author: agentsvc
+  label:
+    en_US: Web page to Markdown
+description:
+  human:
+    en_US: 'Fetch one public web page by URL and return its main content as Markdown. PDFs come back as extracted text. Price: $0.0015 per call.'
+  llm: Fetches one public web page (http or https URL) and returns its content as Markdown text, plus metadata such as title, status and word count. Set render to true only if a JavaScript-heavy page comes back nearly empty. The page is fetched by agentsvc.io, not by Dify.
+parameters:
+- name: url
+  type: string
+  required: true
+  label:
+    en_US: URL
+  human_description:
+    en_US: Absolute http or https URL of the page to read.
+  llm_description: Absolute http or https URL of the page to read.
+  form: llm
+- name: max_chars
+  type: number
+  required: false
+  label:
+    en_US: Max characters
+  human_description:
+    en_US: Truncate the Markdown after this many characters, 1 to 60000. Default 8000.
+  llm_description: Truncate the Markdown after this many characters, 1 to 60000. Default 8000.
+  form: llm
+  min: 1
+  max: 60000
+  precision: 0
+  default: 8000
+- name: include_links
+  type: boolean
+  required: false
+  label:
+    en_US: Include links
+  human_description:
+    en_US: Also return up to 100 links found on the page.
+  llm_description: Also return up to 100 links found on the page.
+  form: llm
+  default: false
+- name: render
+  type: boolean
+  required: false
+  label:
+    en_US: Render with browser
+  human_description:
+    en_US: Render the page in a headless browser for JavaScript-heavy pages. Slower; returns plain text instead of Markdown.
+  llm_description: Render the page in a headless browser for JavaScript-heavy pages. Slower; returns plain text instead of Markdown.
+  form: llm
+  default: false
+extra:
+  python:
+    source: tools/web_scrape.py

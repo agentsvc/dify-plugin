@@ -1,0 +1,22 @@
+identity:
+  name: email_verify
+  author: agentsvc
+  label:
+    en_US: Verify email address
+description:
+  human:
+    en_US: 'Check whether an email address exists by asking its mail server (SMTP RCPT TO probe, no email is sent), plus syntax, MX, disposable and role checks. Price: $0.005 per call.'
+  llm: Checks if one email address is deliverable. Returns status (deliverable, undeliverable, catch_all, risky, unknown), reason, and flags for disposable, role and free-provider addresses. No email is sent. Use before sending outreach or to filter fake sign-ups.
+parameters:
+- name: email
+  type: string
+  required: true
+  label:
+    en_US: Email address
+  human_description:
+    en_US: The email address to verify, e.g. name@example.com.
+  llm_description: The email address to verify, e.g. name@example.com.
+  form: llm
+extra:
+  python:
+    source: tools/email_verify.py

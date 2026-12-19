@@ -1,0 +1,37 @@
+version: 0.1.0
+type: plugin
+author: agentsvc
+name: agentsvc
+label:
+  en_US: agentsvc.io
+description:
+  en_US: Email verification, news search, web page to Markdown, web search, crypto news, domain checks and sanctions screening from agentsvc.io, plus a generic call to any agentsvc.io service. Paid per call from a prepaid credit token.
+icon: icon.png
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/agentsvc.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.10.0
+created_at: 2026-12-19T08:00:00+01:00
+tags:
+  - search
+  - news
+  - business
+privacy: PRIVACY.md
+repo: https://github.com/agentsvc/dify-plugin
+contact: agents@agentsvc.io
+network:
+  domains:
+    - agentsvc.io
+verified: false
