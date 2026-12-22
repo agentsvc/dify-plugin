@@ -1,10 +1,12 @@
 from typing import Any
 
 from common.client import AgentsvcError
-from common.tool import AgentsvcTool
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin
 
 
-class EmailVerifyTool(AgentsvcTool):
+class EmailVerifyTool(AgentsvcMixin, Tool):
     slug = "email-verify"
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:

@@ -2,10 +2,12 @@ import json
 from typing import Any
 
 from common.client import SLUG_RE, AgentsvcError
-from common.tool import AgentsvcTool
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin
 
 
-class CallServiceTool(AgentsvcTool):
+class CallServiceTool(AgentsvcMixin, Tool):
     """Generic call of any agentsvc.io service by slug."""
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:

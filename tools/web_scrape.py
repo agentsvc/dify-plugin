@@ -4,10 +4,12 @@ from urllib.parse import urlsplit
 from dify_plugin.entities.tool import ToolInvokeMessage
 
 from common.client import AgentsvcError
-from common.tool import AgentsvcTool, put_int
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin, put_int
 
 
-class WebScrapeTool(AgentsvcTool):
+class WebScrapeTool(AgentsvcMixin, Tool):
     slug = "web-scrape"
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:

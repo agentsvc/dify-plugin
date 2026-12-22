@@ -1,12 +1,14 @@
 from typing import Any
 
 from common.client import AgentsvcError
-from common.tool import AgentsvcTool, parse_list, put_int
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin, parse_list, put_int
 
 SOURCES = ["CoinDesk", "Cointelegraph", "Decrypt", "The Block", "Bitcoin Magazine"]
 
 
-class CryptoNewsTool(AgentsvcTool):
+class CryptoNewsTool(AgentsvcMixin, Tool):
     slug = "crypto-news"
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:

@@ -1,10 +1,12 @@
 from typing import Any
 
 from common.client import AgentsvcError
-from common.tool import AgentsvcTool, put_int
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin, put_int
 
 
-class SanctionsScreenTool(AgentsvcTool):
+class SanctionsScreenTool(AgentsvcMixin, Tool):
     slug = "sanctions-screen"
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:

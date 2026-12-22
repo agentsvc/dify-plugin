@@ -4,7 +4,6 @@ import json
 from collections.abc import Generator
 from typing import Any
 
-from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
 from common.client import AgentsvcClient, AgentsvcError
@@ -38,7 +37,10 @@ def put_str(payload: dict[str, Any], params: dict[str, Any], key: str) -> None:
         payload[key] = value.strip()
 
 
-class AgentsvcTool(Tool):
+class AgentsvcMixin:
+    """Shared logic. Not a Tool subclass on purpose: Dify allows exactly one Tool subclass per tool module,
+    so every tool file declares `class X(AgentsvcMixin, Tool)` itself."""
+
     slug: str = ""
 
     def _client(self) -> AgentsvcClient:

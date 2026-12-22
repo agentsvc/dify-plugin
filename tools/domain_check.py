@@ -2,12 +2,14 @@ import re
 from typing import Any
 
 from common.client import AgentsvcError
-from common.tool import AgentsvcTool
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin
 
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([A-Za-z0-9_-]{1,63}\.)+[A-Za-z0-9-]{2,63}$")
 
 
-class DomainCheckTool(AgentsvcTool):
+class DomainCheckTool(AgentsvcMixin, Tool):
     slug = "domain-check"
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:

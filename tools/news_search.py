@@ -1,14 +1,16 @@
 from typing import Any
 
 from common.client import AgentsvcError
-from common.tool import AgentsvcTool, parse_list, put_int, put_str
+from dify_plugin import Tool
+
+from common.tool import AgentsvcMixin, parse_list, put_int, put_str
 
 SORTS = {"relevance", "date"}
 CATEGORIES = {"general", "tech", "business", "science", "health", "politics"}
 TONES = {"any", "positive", "negative", "neutral"}
 
 
-class NewsSearchTool(AgentsvcTool):
+class NewsSearchTool(AgentsvcMixin, Tool):
     slug = "news-search"
 
     def _build_payload(self, params: dict[str, Any]) -> dict[str, Any]:
